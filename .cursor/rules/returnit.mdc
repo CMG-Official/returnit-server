@@ -1,0 +1,10 @@
+---
+description: ReturnIt backend rules
+alwaysApply: true
+---
+- Read CURSOR.md first. The UI in public/index.html is final: do not restyle it.
+- Keep every API route and response shape in CURSOR.md section 2 compatible with the current UI.
+- Never expose owner/claimer/poster uids, raw x-user tokens, or Redis env vars. Never log secrets.
+- Keep mask() on name/where/desc; only the poster may mark an item returned; CORS only github.io + localhost.
+- Free tiers only (Vercel Hobby, Upstash free). No new paid services, no new runtime dependencies unless essential.
+- Never put backend code in the public Pages repo (CMG-Official/returnit).
