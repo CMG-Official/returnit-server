@@ -285,14 +285,15 @@ const XS=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 /* ---------- anonymous identity (no phone, no email) ---------- */
 function uidToken(){let t=localStorage.getItem("rt_uid");if(!t){const a=new Uint8Array(24);crypto.getRandomValues(a);t=btoa(String.fromCharCode(...a)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");localStorage.setItem("rt_uid",t)}return t}
 const nickname=()=>localStorage.getItem("rt_nick")||"";
-async function api(path,opts={}){const r=await fetch("/api"+path,{...opts,headers:{"content-type":"application/json","x-user":uidToken(),...(opts.headers||{})},body:opts.body?JSON.stringify(opts.body):undefined});
+const API=location.hostname.endsWith("github.io")?"https://returnit-api.vercel.app/api":"/api";
+async function api(path,opts={}){const r=await fetch(API+path,{...opts,headers:{"content-type":"application/json","x-user":uidToken(),...(opts.headers||{})},body:opts.body?JSON.stringify(opts.body):undefined});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Something went wrong");return j}
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2600)}
 
 /* ---------- state ---------- */
 let ITEMS=[],RET0=0,THREADS=[],CATS=[];
 const F={type:"all",cat:"All",q:"",ret:false};
-const photoURL=it=>it.photo?`/api/photo/${it.photo}`:null;
+const photoURL=it=>it.photo?`${API}/photo/${it.photo}`:null;
 const fmtDate=d=>{const x=new Date(d+(d.length===10?"T12:00:00":""));const days=Math.round((Date.now()-x)/864e5);return days<=0?"Today":days===1?"Yesterday":days<7?`${days} days ago`:x.toLocaleDateString("en-IN",{day:"numeric",month:"short"})};
 const ago=t=>{const s=(Date.now()-new Date(t))/1e3;return s<60?"just now":s<3600?`${Math.round(s/60)} min ago`:s<86400?`${Math.round(s/3600)} h ago`:`${Math.round(s/86400)} d ago`};
 const thumb=(it,cls="")=>photoURL(it)?`<img src="${photoURL(it)}" alt="" loading="lazy">`:`<span class="emo">${ICON[it.category]||"📦"}</span>`;
