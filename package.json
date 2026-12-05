@@ -1,0 +1,9 @@
+{
+  "name": "returnit-lost-found",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ReturnIt — a virtual Lost & Found board for schools and colonies",
+  "scripts": { "dev": "node server.mjs", "start": "node server.mjs" },
+  "engines": { "node": ">=18" }
+}
