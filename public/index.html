@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('rt_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
+<script>try{var t=localStorage.getItem('rt_theme');if(!t){t='light';localStorage.setItem('rt_theme',t)}document.documentElement.dataset.theme=t}catch{}</script>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>ReturnIt — Virtual Lost &amp; Found Board</title>
 <meta name="description" content="Report lost and found items at school or in your colony, browse the board and get belongings back — without sharing your phone number or email.">
 <meta name="theme-color" content="#eef3f7">
@@ -343,6 +343,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .how{padding:18px;border-radius:24px}
   .steps4 li{padding:13px}
 }
+html.noanim *{animation:none!important;transition:none!important}html.noanim canvas.dz,html.noanim canvas.confetti{display:none}html.noanim .rv{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}canvas.dz,canvas.confetti{display:none}.rv{opacity:1;transform:none}}
 
 html[data-theme=dark]{--bg:#0B1020;--card:#131A2E;--p2:#18213A;--p3:#1F2A47;--line:#24304F;--line2:#34436C;--text:#E8EDF8;--mute:#9AA6C2;--dim:#6B7894;
@@ -357,14 +358,55 @@ html[data-theme=dark] .cta.lost .ar{color:#1A47C9}
 html,body{transition:background-color .35s var(--ease),color .35s var(--ease)}
 .theme svg{transition:transform .5s var(--spring)}
 html[data-theme=dark] .theme svg{transform:rotate(-200deg)}
+
+html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{overscroll-behavior-y:none}
+.brand{font-size:30px;gap:10px;letter-spacing:-.03em}.brand .logo{width:40px;height:40px}
+.livebadge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--found);background:var(--foundL);border-radius:999px;padding:4px 10px;margin-left:8px;vertical-align:middle}
+.livebadge i{width:7px;height:7px;border-radius:50%;background:var(--found);animation:ping 1.6s infinite;box-shadow:0 0 0 0 var(--found)}
+.card.fresh{animation:fresh 1.6s var(--ease)}
+@keyframes fresh{0%{box-shadow:0 0 0 0 var(--blue)}30%{box-shadow:0 0 0 4px var(--blue)}100%{box-shadow:var(--sh)}}
+/* chat as a proper window */
+.sheet.chatmode{display:flex;flex-direction:column;overflow:hidden;height:min(82dvh,740px)}
+.sheet.chatmode .sh{flex:none}
+.sheet.chatmode .chat{flex:1;height:auto;min-height:0}
+/* settings */
+.set{background:var(--card);border-radius:24px;box-shadow:var(--sh);margin-bottom:14px;overflow:hidden;max-width:640px}
+.set h3{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;padding:16px 18px 6px;font-family:var(--sans)}
+.srow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid var(--line);min-height:58px}
+.set h3+.srow{border-top:0}
+.srow .st2{flex:1;min-width:0}.srow .st2 b{display:block;font-weight:600;font-size:14.5px}.srow .st2 span{font-size:12.5px;color:var(--mute)}
+.srow .seg{box-shadow:none;background:var(--p2)}
+.srow .toggle{margin:0}
+.btn.danger{background:var(--lostL);color:var(--lost)}
+.set .prof{box-shadow:none;margin:0;max-width:none;border-radius:0;padding:12px 18px 16px}
+/* login */
+#login{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;animation:viewIn .5s var(--ease)}
+#login.out{animation:loginOut .45s var(--ease) forwards}
+@keyframes loginOut{to{opacity:0;transform:scale(1.04)}}
+.lg{width:100%;max-width:380px;text-align:center}
+.lg .logo{width:76px;height:76px;margin:0 auto 18px;animation:float 3s ease-in-out infinite}
+.lg h1{font-size:44px;font-weight:800;letter-spacing:-.04em;color:var(--blue);line-height:1}
+.lg p{color:var(--mute);margin:10px 0 24px}
+.lg .in{text-align:center;font-size:17px;height:54px;margin-bottom:10px;background:var(--card);box-shadow:var(--sh)}
+.lg .btn{width:100%;height:54px;font-size:16px}
+.lg small{display:block;color:var(--dim);font-size:12px;margin-top:14px}
+@media (max-width:860px){.brand{font-size:27px}.brand .logo{width:36px;height:36px}}
+@media (max-width:560px){
+  input,select,textarea,.in{font-size:16px!important}
+  .sheet.chatmode{height:100dvh;max-height:100dvh;border-radius:0;padding-top:env(safe-area-inset-top)}
+  .hero h1{font-size:27px}
+  .bar{gap:8px}.icon-btn{width:42px;height:42px}
+  .livebadge{display:none}
+}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#home" data-tab="home"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="var(--blue)"/><path d="M11 12.5a7 7 0 1 1 .6 8.6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M8.5 8.5v5h5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>ReturnIt</a>
-    <nav class="dnav" aria-label="Sections"><button data-tab="home" class="on">Home</button><button data-tab="browse">Browse</button><button data-tab="mine">My posts</button></nav>
-    <button class="icon-btn theme" id="themeB" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></button>
+    <nav class="dnav" aria-label="Sections"><button data-tab="home" class="on">Home</button><button data-tab="browse">Browse</button><button data-tab="mine">My posts</button><button data-tab="settings">Settings</button></nav>
+    <button class="icon-btn" id="setB" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
     <button class="icon-btn" id="inboxB" aria-label="My chats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 10h8M8 13h5" stroke-linecap="round"/></svg><span class="dot" id="unread"></span></button>
     <button class="btn primary dpost" data-post><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Post an item</span></button>
   </div>
@@ -374,7 +416,7 @@ html[data-theme=dark] .theme svg{transform:rotate(-200deg)}
   <section class="view on" id="v-home">
     <div class="hero">
       <div>
-        <p class="hello" id="hello">Hey there 👋</p>
+        <p class="hello"><span id="hello">Hey there 👋</span><span class="livebadge"><i></i>Live</span></p>
         <h1><b id="sR">0</b> items already returned through ReturnIt</h1>
         <p class="sub">The lost &amp; found board for your school and colony. Post it, get matched, chat privately and hand it back, without sharing a phone number.</p>
         <div class="live"><span style="--c:var(--lost)"><i></i><b id="sL">0</b> lost now</span><span style="--c:var(--found)"><i></i><b id="sF">0</b> found now</span></div>
@@ -417,14 +459,31 @@ html[data-theme=dark] .theme svg{transform:rotate(-200deg)}
 
   <section class="view" id="v-mine">
     <h1 class="vt">My posts</h1>
-    <div class="prof"><span class="av" id="av">?</span><div><label for="nickIn">Your first name (shown on posts)</label><input class="in" id="nickIn" maxlength="24" placeholder="e.g. Diya"></div></div>
+    
     <div class="live mystats"><span style="--c:var(--blue)"><i></i><b id="myA">0</b> active</span><span style="--c:var(--found)"><i></i><b id="myR">0</b> returned</span></div>
     <p class="sub" style="margin-bottom:12px">Only this browser knows which posts are yours. No account needed.</p>
     <div class="grid" id="myList"></div>
   </section>
+
+  <section class="view" id="v-settings">
+    <h1 class="vt">Settings</h1>
+    <div class="set"><h3>Profile</h3>
+      <div class="prof"><span class="av" id="av">?</span><div><label for="nickIn">Your name (shown on your posts)</label><input class="in" id="nickIn" maxlength="24" placeholder="e.g. Diya"></div></div></div>
+    <div class="set"><h3>Appearance</h3>
+      <div class="srow"><div class="st2"><b>Theme</b><span>Saved on this device</span></div><div class="seg" id="thSeg"><button data-th="light">Light</button><button data-th="dark">Dark</button></div></div>
+      <div class="srow"><div class="st2"><b>Animations</b><span>Card motion, dither effects and confetti</span></div><label class="toggle"><input type="checkbox" id="setAnim"></label></div></div>
+    <div class="set"><h3>Board</h3>
+      <div class="srow"><div class="st2"><b>Live updates</b><span>New posts and messages appear by themselves</span></div><label class="toggle"><input type="checkbox" id="setLive"></label></div>
+      <div class="srow"><div class="st2"><b>New post alerts</b><span>Show a pop-up when someone posts</span></div><label class="toggle"><input type="checkbox" id="setAlert"></label></div></div>
+    <div class="set"><h3>Account</h3>
+      <div class="srow"><div class="st2"><b>Signed in as <span id="whoami"></span></b><span>No password: your posts and chats are tied to this browser.</span></div></div>
+      <div class="srow"><div class="st2"><b>Log out</b><span>You will lose access to your posts and chats on this device</span></div><button class="btn danger" id="logoutB">Log out</button></div></div>
+    <div class="set"><h3>About</h3>
+      <div class="srow"><div class="st2"><b>ReturnIt</b><span>Lost &amp; found for schools and colonies · phone numbers and emails are always hidden</span></div></div></div>
+  </section>
 </main>
 
-<footer><div class="wrap"><span>ReturnIt · lost &amp; found for schools and colonies</span><span>© 2026 Tejas (CMG) · All rights reserved</span></div></footer>
+<footer><div class="wrap"><span>ReturnIt · lost &amp; found for schools and colonies</span><span>Built by <a href="https://istejas.top" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">Tejas Ranjan</a> · © 2026 · All rights reserved</span></div></footer>
 
 <nav class="tabbar" aria-label="Sections">
   <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></svg><span>Home</span></button>
@@ -466,7 +525,7 @@ function PX(name,cls="px"){const key=name+cls;if(PXCACHE[key])return PXCACHE[key
   return PXCACHE[key]=`<svg class="${cls}" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
 const ICON=Object.fromEntries(Object.keys(PXM).filter(k=>k[0]!=="_").map(k=>[k,k]));
 /* ---------- motion: dither reveal, hold-to-confirm, dither upload, rolling numbers ---------- */
-const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let RM=matchMedia("(prefers-reduced-motion: reduce)").matches||localStorage.getItem("rt_anim")==="off";
 function ditherIn(el,{ms=700,cell=6,colour=true}={}){if(RM||!el)return;const r=el.getBoundingClientRect();if(!r.width)return;
   const dpr=Math.min(2,devicePixelRatio||1),c=document.createElement("canvas");c.className="dz";c.width=Math.ceil(r.width*dpr);c.height=Math.ceil(r.height*dpr);el.appendChild(c);
   const g=c.getContext("2d"),cols=Math.ceil(r.width/cell),rows=Math.ceil(r.height/cell),n=cols*rows,th=new Float32Array(n),S=cell*dpr;
@@ -539,7 +598,7 @@ const matchesFor=it=>ITEMS.map(o=>({o,s:score(it,o)})).filter(x=>x.s>=4.5).sort(
 
 /* ---------- board ---------- */
 let SIG="";
-async function load(){try{const j=await api("/items");setUnread(j.unread);const sig=JSON.stringify([j.items,j.returnedBefore]);try{localStorage.setItem("rt_cache",JSON.stringify(j))}catch{}if(sig===SIG)return;const first=!SIG;SIG=sig;ITEMS=j.items;RET0=j.returnedBefore;$("#grid").classList.toggle("still",!first);render()}catch(e){$("#grid").innerHTML=`<div class="empty"><b>⚠️</b>Couldn’t load the board. ${esc(e.message)}</div>`}}
+async function load(){try{const j=await api("/items");setUnread(j.unread);const sig=JSON.stringify([j.items,j.returnedBefore]);try{localStorage.setItem("rt_cache",JSON.stringify(j))}catch{}if(sig===SIG)return;const first=!SIG;SIG=sig;const old=new Set(ITEMS.map(i=>i.id));ITEMS=j.items;RET0=j.returnedBefore;$("#grid").classList.toggle("still",!first);render();if(!first&&old.size)announce(j.items.filter(i=>!old.has(i.id)&&!i.mine))}catch(e){$("#grid").innerHTML=`<div class="empty"><b>⚠️</b>Couldn’t load the board. ${esc(e.message)}</div>`}}
 function setUnread(n){["#unread","#unread2"].forEach(s=>{const d=$(s);if(!d)return;d.textContent=n;d.classList.toggle("on",n>0)})}
 function render(){
   const act=ITEMS.filter(i=>i.status==="active");
@@ -567,7 +626,7 @@ function renderHome(){const act=ITEMS.filter(i=>i.status==="active"),none=t=>`<d
   $("#hMatchList").innerHTML=mm.slice(0,4).map(({o,s})=>matchRow(o,s)).join("");$$("#hMatchList [data-mid]").forEach(b=>b.onclick=()=>openItem(b.dataset.mid))}
 function renderMine(){const my=ITEMS.filter(i=>i.mine);$("#myA").textContent=my.filter(i=>i.status==="active").length;$("#myR").textContent=my.filter(i=>i.status==="returned").length;
   $("#myList").innerHTML=my.length?my.map(cardHTML).join(""):`<div class="empty"><b>${PX("Other")}</b>You haven’t posted anything yet.<br>Tap + to post a lost or found item.</div>`;
-  const n=nickname();$("#av").textContent=(n||"?")[0].toUpperCase();if(document.activeElement!==$("#nickIn"))$("#nickIn").value=n}
+  const n=nickname();$("#av").textContent=(n||"?")[0].toUpperCase();const wa=$("#whoami");if(wa)wa.textContent=n||"this device";if(document.activeElement!==$("#nickIn"))$("#nickIn").value=n}
 /* ---------- tabs, theme, share, confetti, reveal ---------- */
 function go(t,focus){$$(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+t));$$("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   history.replaceState(null,"","#"+t);scrollTo({top:0,behavior:"smooth"});if(t==="browse")setTimeout(()=>$$("#grid .thumb").slice(0,8).forEach((x,k)=>setTimeout(()=>ditherIn(x,{ms:600}),k*40)),60);
@@ -577,7 +636,22 @@ $$("[data-goto]").forEach(b=>b.onclick=()=>{F.type=b.dataset.goto;$$("#typeSeg b
 $$("[data-post-type]").forEach(b=>b.onclick=()=>openPost(b.dataset.postType));
 $("#hq").onclick=()=>go("browse",true);
 $("#tabChats").onclick=()=>$("#inboxB").onclick();
-$("#themeB").onclick=()=>{const d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;localStorage.setItem("rt_theme",t);$('meta[name=theme-color]').content=t==="dark"?"#0B1020":"#eef3f7"};
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem("rt_theme",t);$('meta[name=theme-color]').content=t==="dark"?"#0B1020":"#eef3f7";$$("#thSeg button").forEach(b=>b.classList.toggle("on",b.dataset.th===t))}
+setTheme(document.documentElement.dataset.theme||"light");$$("#thSeg button").forEach(b=>b.onclick=()=>setTheme(b.dataset.th));
+$("#setB").onclick=()=>go("settings");
+const pref=(k,d)=>{const v=localStorage.getItem(k);return v==null?d:v==="on"};
+[["#setLive","rt_live",true],["#setAlert","rt_alert",true],["#setAnim","rt_anim",true]].forEach(([id,k,d])=>{const el=$(id);el.checked=pref(k,d);el.onchange=()=>{localStorage.setItem(k,el.checked?"on":"off");if(k==="rt_anim")applyAnim();if(k==="rt_live"&&el.checked){load();loadThreads()}}});
+function applyAnim(){RM=matchMedia("(prefers-reduced-motion: reduce)").matches||!pref("rt_anim",true);document.documentElement.classList.toggle("noanim",RM)}applyAnim();
+$("#logoutB").onclick=()=>{if(!confirm("Log out? Your posts and chats stay on the board, but this device will lose access to them."))return;["rt_uid","rt_nick","rt_cache"].forEach(k=>localStorage.removeItem(k));location.hash="";location.reload()};
+function showLogin(){const d=document.createElement("div");d.id="login";d.innerHTML=`<form class="lg">${$(".brand .logo").outerHTML}<h1>ReturnIt</h1><p>Lost &amp; found for your school and colony.<br>What should people call you?</p>
+  <input class="in" id="lgName" maxlength="24" placeholder="Your first name" autocomplete="given-name" required><button class="btn primary">Continue</button><small>No password, no phone, no email. Your name is shown on your posts.</small></form>`;
+  document.body.appendChild(d);setTimeout(()=>$("#lgName").focus(),300);
+  d.querySelector("form").onsubmit=e=>{e.preventDefault();const n=$("#lgName").value.trim();if(n.length<2){$("#lgName").focus();return}localStorage.setItem("rt_nick",n);uidToken();renderHome();renderMine();d.classList.add("out");setTimeout(()=>d.remove(),450);toast(`👋 Welcome, ${n}`)}}
+function announce(fresh){if(!fresh.length)return;fresh.forEach(i=>$$(`.card[data-id="${i.id}"]`).forEach(c=>c.classList.add("fresh")));
+  if(pref("rt_alert",true))toast(fresh.length===1?`✦ New ${fresh[0].type} post: ${fresh[0].name}`:`✦ ${fresh.length} new posts`)}
+function fitChat(){const s=$("#sheet");if(!s.classList.contains("chatmode")||innerWidth>560||!window.visualViewport)return;s.style.height=visualViewport.height+"px";const m=$("#msgs");if(m)m.scrollTop=m.scrollHeight}
+window.visualViewport&&visualViewport.addEventListener("resize",fitChat);
+document.addEventListener("gesturestart",e=>e.preventDefault());
 $("#nickIn").addEventListener("input",e=>{localStorage.setItem("rt_nick",e.target.value.trim());const n=nickname();$("#av").textContent=(n||"?")[0].toUpperCase();$("#hello").textContent=`Hey${n?", "+n:" there"} 👋`});
 async function shareItem(it){const url=location.origin+location.pathname+"#i="+it.id,text=`${it.type==="lost"?"Lost":"Found"}: ${it.name} (${it.where}) on ReturnIt`;
   try{if(navigator.share){await navigator.share({title:"ReturnIt",text,url});return}await navigator.clipboard.writeText(url);toast("🔗 Link copied")}catch{}}
@@ -595,7 +669,7 @@ $("#showRet").onchange=e=>{F.ret=e.target.checked;render()};
 
 /* ---------- modal helpers ---------- */
 let onClose=null;
-function openSheet(html,after){$("#sheet").innerHTML=html;$("#ov").classList.add("on");document.body.style.overflow="hidden";$("#sheet").scrollTop=0;$$("#sheet [data-x]").forEach(b=>b.onclick=closeSheet);after&&after()}
+function openSheet(html,after){const sh=$("#sheet");sh.className="sheet";sh.style.height="";sh.innerHTML=html;$("#ov").classList.add("on");document.body.style.overflow="hidden";$("#sheet").scrollTop=0;$$("#sheet [data-x]").forEach(b=>b.onclick=closeSheet);after&&after()}
 function closeSheet(){$("#ov").classList.remove("on");document.body.style.overflow="";onClose&&onClose();onClose=null;stopChat()}
 $("#ov").addEventListener("click",e=>{if(e.target.id==="ov")closeSheet()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#ov").classList.contains("on"))closeSheet()});
@@ -687,7 +761,7 @@ function openChat(id){const t=THREADS.find(x=>x.id===id);if(!t)return;chatId=id;
     <div class="msgs" id="msgs"></div>
     <div class="safe">🔒 Private chat · meet somewhere safe, like the school office or society gate</div>
     <form class="send" id="sendF"><input class="in" id="sendIn" placeholder="Write a message…" maxlength="600" autocomplete="off"><button class="btn primary" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12 20 4l-6 16-3-7-7-1Z" stroke-linejoin="round"/></svg></button></form></div>`,()=>{
-    drawMsgs(t);api(`/threads/${id}/read`,{method:"POST"}).then(loadThreads);
+    $("#sheet").classList.add("chatmode");fitChat();drawMsgs(t);api(`/threads/${id}/read`,{method:"POST"}).then(loadThreads);
     const r=$("#chRet");if(r)holdBtn(r,{ms:1200,idle:"Hold · Returned",busy:s=>`${s} s`,done:"✓ Returned",onDone:()=>markReturned(it.id)});const v=$("#chItem");if(v)v.onclick=()=>openItem(it.id);
     $("#sendF").onsubmit=async e=>{e.preventDefault();const v=$("#sendIn").value.trim();if(!v)return;$("#sendIn").value="";
       t.messages.push({from:t.me,text:v,t:new Date().toISOString()});drawMsgs(t);
@@ -700,10 +774,11 @@ $("#ciL").innerHTML=PX("_lost");$("#ciF").innerHTML=PX("_found");
 (async()=>{CATS=Object.keys(ICON);buildCats();
   try{const c=JSON.parse(localStorage.getItem("rt_cache")||"null");if(c&&c.items){ITEMS=c.items;RET0=c.returnedBefore;SIG=JSON.stringify([c.items,c.returnedBefore]);render()}}catch{}
   if(!ITEMS.length)["#hFound","#hLost","#grid"].forEach(s=>$(s).innerHTML='<div class="card sk"></div>'.repeat(4));
-  const h=location.hash.slice(1);if(["browse","mine"].includes(h))go(h);reveal();
+  const h=location.hash.slice(1);if(["browse","mine","settings"].includes(h))go(h);if(!localStorage.getItem("rt_nick"))showLogin();reveal();
   await Promise.all([load(),loadThreads()]);
   const dl=h.match(/^i=([\w-]+)/);if(dl)openItem(dl[1]);
-  setInterval(()=>{if(!$("#ov").classList.contains("on"))load();loadThreads()},15000)})();
+  setInterval(()=>{if(document.hidden||!pref("rt_live",true))return;if(!$("#ov").classList.contains("on"))load();loadThreads()},5000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden){load();loadThreads()}})})();
 </script>
 </body>
 </html>
